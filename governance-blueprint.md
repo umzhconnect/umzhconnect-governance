@@ -1,13 +1,15 @@
 # Governance Blueprint: UMZH Connect
 
 **Scope:** The organizational setup that develops, maintains, operates and governs the UMZH Connect ecosystem — its standards, specifications, shared services and integration artifacts.
-**Status:** Blueprint / v0.3
-**Date:** 2026-09-07
+**Status:** Blueprint / v0.4
+**Date:** 2026-11-24
 
 > This is the **normative core** — the rules. The reasoning behind the model, the
 > diagrams, the scaling path and the handover narrative live in the companion
 > [Rationale & Background](governance-rationale.md). Where the two differ, this
-> document governs.
+> document governs. Both are **governed artifacts** ([§3](#3-what-is-governed)),
+> published together and maintained under the same change process ([§6](#6-change-management)),
+> so every section referenced below is available and kept current alongside this one.
 
 ---
 
@@ -40,7 +42,7 @@
 | **HL7 CH Technical Committee** | HL7 CH's committee for implementation-guide work; each Swiss FHIR IG is assigned to a **working group (Arbeitsgruppe)** under it. |
 | **CH Core / CH eTOC / CH ORF / CH ELM** | Swiss FHIR base and domain IGs (core; transition of care; orders & referrals; laboratory) the IG builds on. |
 | **Comment cycle / ballot** | HL7 CH's review of a draft standard: a public comment period, recorded reconciliation, then publication. Mechanics per HL7 CH's current rules. |
-| **STU / Normative** | *Normative* means either an IG's binding conformance content (not its examples/prose) or the maturity status after *STU (Trial Use)* — the IG is at STU. Neither is the package version. |
+| **STU / Normative** | Two maturity statuses on the HL7 publication ladder — *not* version numbers. **STU** (*Standard for Trial Use*) is the IG's current status; **Normative** is the later status reached once conformance content is locked. (*Normative* is also used to describe an IG's binding conformance content — profiles, constraints — as distinct from its examples and prose.) Neither status is the package version number ([§6.3](#63-versioning--release-policy)). |
 | **Substantive change** | A change that alters conformance expectations; requires a new comment cycle. Non-substantive changes (typos, clarifications) ship as technical corrections. |
 | **Connectathon / Projectathon** | Scheduled interoperability test events (HL7 CH connectathon; the IHE Suisse / eHealth Suisse Projectathon). |
 | **mCSD** | *Mobile Care Services Discovery* — the IHE profile behind the registry of Organizations/Endpoints/HealthcareServices. |
@@ -48,7 +50,7 @@
 | **Party / Participant** | An onboarded healthcare provider (hospital; later practice, lab) acting as Placer and/or Fulfiller. |
 | **Placer / Fulfiller** | The ordering party and the servicing party in a clinical order workflow. |
 | **CR** | Change Request. |
-| **ADR** | Architecture/Decision Record — the durable written record of a decision. |
+| **DR / ADR** | **Decision Record (DR)** — the durable written record of any non-editorial decision (context, options, decision, consequences, responsible body). An **Architecture Decision Record (ADR)** is the architecture-specific form of a DR. |
 | **WG** | Working Group. |
 | **SC** | Steering Committee. |
 | **WSJF** | *Weighted Shortest Job First* — the value-over-effort prioritization heuristic. |
@@ -94,20 +96,20 @@ These are the tie-breakers for every decision. The reasoning is in the [Rational
 
 Each asset has a **maintaining working group** and a **designated maintainer** accountable for its backlog and releases.
 
-| Asset | Repository / Location | Type | Primary Working Group |
-|---|---|---|---|
-| **Implementation Guide** (profiles, use cases, API operations, security) | `umzhconnect-ig` | Specification | Use-Case & IG WG |
-| **Use-case definitions** (structural & workflow requirements, acceptance criteria) | `umzhconnect-ig` (`input/use-cases/`) | Specification input | Use-Case & IG WG |
-| **mCSD Registry** (Organizations, Endpoints, HealthcareServices) | `umzhconnect-registry` | Shared service | Implementation & Artifacts WG |
-| **Authorization Server** (Keycloak, SMART/OAuth2 M2M) | `umzhconnect-auth` | Shared service | Implementation & Artifacts WG |
-| **Reference / Sandbox** (two-party reference implementation) | `umzhconnect-sandbox` | Reference artifact | Implementation & Artifacts WG |
-| **Party Integration Stack** ("cow" — single-hospital node) | `umzhconnect-cow` | Reference artifact | Implementation & Artifacts WG |
-| **Reference Architecture** (production single-hospital) | `umzhconnect-governance/reference-architecture.md` | Guidance | Implementation & Artifacts WG |
-| **Data-Protection Blueprints** (BRA, DSFA/DPIA, consent template) | `umzhconnect-governance/datenschutz/` | Guidance | Governance & Data-Protection WG |
-| **Governance Blueprint** (this document + rationale) | `umzhconnect-governance/` | Governance | Steering Committee |
-| **Conformance & test suites** | per-repo `tests/` | Quality artifact | owning WG + Governance & Data-Protection WG |
+| Asset | Repository / Location | Type | Governance regime | Primary Working Group |
+|---|---|---|---|---|
+| **Implementation Guide** (profiles, use cases, API operations, security) | `umzhconnect-ig` | Specification | Specification | Use-Case & IG WG |
+| **Use-case definitions** (structural & workflow requirements, acceptance criteria) | `umzhconnect-ig` (`input/use-cases/`) | Specification input | Specification | Use-Case & IG WG |
+| **mCSD Registry** (Organizations, Endpoints, HealthcareServices) | `umzhconnect-registry` | Shared service | Service & artifact | Implementation & Artifacts WG |
+| **Authorization Server** (Keycloak, SMART/OAuth2 M2M) | `umzhconnect-auth` | Shared service | Service & artifact | Implementation & Artifacts WG |
+| **Reference / Sandbox** (two-party reference implementation) | `umzhconnect-sandbox` | Reference artifact | Service & artifact | Implementation & Artifacts WG |
+| **Party Integration Stack** ("cow" — single-hospital node) | `umzhconnect-cow` | Reference artifact | Service & artifact | Implementation & Artifacts WG |
+| **Reference Architecture** (production single-hospital) | `umzhconnect-governance/reference-architecture.md` | Guidance | Service & artifact | Implementation & Artifacts WG |
+| **Data-Protection Blueprints** (BRA, DSFA/DPIA, consent template) | `umzhconnect-governance/datenschutz/` | Guidance | Service & artifact | Governance & Data-Protection WG |
+| **Governance Blueprint** (this document + rationale) | `umzhconnect-governance/` | Governance | — (meta) | Steering Committee |
+| **Conformance & test suites** | per-repo `tests/` | Quality artifact | Specification | owning WG + Governance & Data-Protection WG |
 
-**Two governance regimes** run in parallel and are kept in step:
+The **Governance regime** column maps each asset to one of two regimes that run in parallel and are kept in step:
 
 - **Specification governance** — the IG and its conformance criteria (the *contract*). UMZH Connect-maintained and **balloted through HL7 CH**, on a path to adoption as an HL7 CH IG ([§5.4](#54-ig-changes-hl7-ch-balloting)).
 - **Service & artifact governance** — the running shared services and reference code that *implement* the contract. UMZH Connect-internal, governed by the process in [§6](#6-change-management).
@@ -122,12 +124,12 @@ A contract change that affects the services triggers a coordinated release acros
 
 | Body | Purpose | Decides | Cadence |
 |---|---|---|---|
-| **Steering Committee** (SC) | Strategic authority; escalation point of last resort; accountable for the handover. | Annual roadmap and release-train dates; major/breaking changes to the services and reference artifacts (IG content goes through [§5.4](#54-ig-changes-hl7-ch-balloting)); changes to the security or trust model; onboarding of new *classes* of participant and eligibility/conformance rules; budget and funding model; handover plan; chartering/merging/dissolving WGs. | Quarterly + extraordinary |
-| **Technical Office** (Core Team) | The standing, (partly) funded team that does and coordinates day-to-day work: maintains artifacts, **operates the shared services**, runs releases, staffs onboarding. | Editorial changes; CR triage and classification; release-train execution; operational decisions within agreed SLAs. | Weekly sync |
+| **Steering Committee** (SC) | Strategic authority; escalation point of last resort; accountable for the handover. | Annual roadmap and release dates; major/breaking changes to the services and reference artifacts (IG content goes through [§5.4](#54-ig-changes-hl7-ch-balloting)); changes to the security or trust model; onboarding of new *classes* of participant and eligibility/conformance rules; budget and funding model; handover plan; chartering/merging/dissolving WGs. | Quarterly + extraordinary |
+| **Technical Office** (Core Team) | The standing, (partly) funded team that does and coordinates day-to-day work: maintains artifacts, **operates the shared services**, runs releases, staffs onboarding. | Editorial changes; CR triage and classification; release execution; operational decisions within agreed SLAs. | Weekly sync |
 | **Working Groups** (WGs) | Where analysis, design and most recommendations happen. Each has a chair, a charter and an open backlog. Membership is open to delegates from any participant plus co-opted experts. | Minor/non-breaking changes (lazy consensus); recommendations on major/breaking changes; backlog prioritization for their topic. | Bi-weekly to monthly |
 | **Participant Assembly** | The forum of all onboarded participants — the community voice. Each participant nominates delegates. | Elects participant representatives to the SC; is consulted, with a defined comment period, on breaking changes (for IG content, via the HL7 CH comment period — [§5.4](#54-ig-changes-hl7-ch-balloting)) and onboarding-rule changes. | Semi-annual + always-open intake |
 
-Funding sits **outside** the governance bodies and provides mandate and budget. SC composition (chair, sponsor representatives, Technical Office lead, elected participant representatives, the Governance & Data-Protection WG chair, and a non-voting national-alignment liaison once identified) is set out in the [Rationale](governance-rationale.md#3-organizational-structure--diagram--notes); the SC fixes and publishes its exact voting-seat roster.
+Funding sits **outside** the governance bodies and provides mandate and budget. The SC's composition is **set normatively here**: the chair, sponsor representative(s), the Technical Office lead, elected participant representatives, the Governance & Data-Protection WG chair, and a non-voting national-alignment liaison once identified. The SC fixes and publishes its exact voting-seat roster; the [Rationale](governance-rationale.md#3-organizational-structure--diagram--notes) explains the reasoning behind this composition. This is a **material change from the earlier composition** and any safeguard for founding members' seats is an open decision for the SC — see the note below the RACI table ([§4.3](#43-raci)).
 
 ### 4.2 Standing Working Groups
 
@@ -151,14 +153,16 @@ WGs may also be **time-boxed task forces** chartered by the SC for a specific de
 | IG substantive change — scope & publication slot | **A** | R | C (Use-Case & IG) | I |
 | IG substantive change — content & reconciliation | I | R | **A** (Use-Case & IG, per HL7 CH rules) | C (via own HL7 CH membership) |
 | Operate shared services (registry/auth) | I | **A/R** | C (Implementation & Artifacts) | I |
-| Approve a release train | **A** | R | C | I |
+| Approve a release | **A** | R | C | I |
 | Prioritize the backlog | C | R | **A** (per topic) | C |
 | Onboard an individual participant | I | R | **A** (Governance & Data-Protection) | I |
 | Onboard a new *class* of participant | **A** | R | C | C |
 | Security / trust-model change | **A** | R | **R** (Governance & Data-Protection) | C |
-| Data-protection review (onboarding gate) | I | C | **A** (Governance & Data-Protection) | I |
-| Funding & budget | **A** | C | I | I |
+| Data-protection review (onboarding gate) | I | C | **A/R** (Governance & Data-Protection) | I |
+| Funding & budget | **A** | R | I | I |
 | Handover (IG → HL7 CH; services → national operator) | **A** | R | C (Use-Case & IG for the IG) | C |
+
+> **Open decision — SC composition & founding members.** The composition in [§4.1](#41-the-bodies), with participant representatives *elected* to the SC via the Participant Assembly, is a material change from the earlier composition. Before the Assembly first elects, the SC must decide and record (DR) whether founding members receive any transitional seat guarantee, and must confirm that sponsors and current members are aware of the new composition. Until then the voting-seat roster is provisional.
 
 ### 4.4 Pilot configuration
 
@@ -196,16 +200,16 @@ Every change is assigned a class. The class sets the decision authority, who is 
 **When consensus fails or the class requires a vote:**
 
 - **Working Group:** simple majority of active members; the chair breaks ties. Quorum = 3 members or half of active members, whichever is greater.
-- **Steering Committee:** simple majority; **major / breaking / strategic** decisions require a **two-thirds majority of voting seats**. Quorum = a majority of voting seats including the Chair. The Chair breaks ties except on breaking/strategic items, which need the two-thirds threshold rather than a casting vote. The non-voting national-alignment liaison counts toward neither quorum nor result.
+- **Steering Committee:** simple majority of votes cast; **major / breaking / strategic** decisions require a **two-thirds majority of voting seats**. Quorum = more than half of the voting seats, the Chair among them. The Chair breaks ties except on breaking/strategic items, which need the two-thirds threshold rather than a casting vote. The non-voting national-alignment liaison counts toward neither quorum nor result.
 - **Compliance veto:** the Governance & Data-Protection WG may **block** a change on documented compliance/risk grounds. The block is overridden only by an SC two-thirds vote **and** a recorded risk acceptance.
 
-**Every non-editorial decision is recorded** as a short **Architecture/Decision Record (ADR)** in the owning repository: context, options, decision, consequences, responsible body.
+**Every non-editorial decision is recorded** as a short **Decision Record (DR)** in the owning repository: context, options, decision, consequences, responsible body. Architecture decisions take the architecture-specific form (ADR).
 
 ### 5.3 Escalation
 
 Escalate when: consensus fails, the change is major/breaking/strategic, it spans multiple WGs, or it touches the security/trust model, funding, or participant eligibility.
 
-Path: **Change request / issue → owning WG →** (unresolved or major) **→ Technical Office triage →** (cross-cutting or breaking) **→ Steering Committee →** (breaking / onboarding-rule) **→ Participant Assembly comment period → back to SC → decision recorded (ADR).** Breaking **IG content** takes the HL7 CH comment period instead of the Assembly one ([§5.4](#54-ig-changes-hl7-ch-balloting)). Diagram in the [Rationale](governance-rationale.md#4-decision-making--escalation-diagram).
+Path: **Change request / issue → owning WG →** (unresolved or major) **→ Technical Office triage →** (cross-cutting or breaking) **→ Steering Committee →** (breaking / onboarding-rule) **→ Participant Assembly comment period → back to SC → decision recorded (DR).** Breaking **IG content** takes the HL7 CH comment period instead of the Assembly one ([§5.4](#54-ig-changes-hl7-ch-balloting)). Diagram in the [Rationale](governance-rationale.md#4-decision-making--escalation-diagram).
 
 ### 5.4 IG changes: HL7 CH balloting
 
@@ -232,9 +236,9 @@ All evolution of governed assets — IG, shared service, or reference artifact �
 3. **Classify** — assign a change class ([§5.1](#51-decision-classes)); this sets authority, consultation, versioning impact and SLA.
 4. **Prioritize** — WG scores the item ([§7](#7-prioritization--roadmap)).
 5. **Design & spec** — WG produces the concrete change (FSH edits, service design, conformance impact).
-6. **Decide** — approve / reject / defer per the class; record an ADR.
+6. **Decide** — approve / reject / defer per the class; record a DR.
 7. **Implement & test** — PR against the repo, example instances validated, conformance suites green.
-8. **Release** — bundled into the next release train; changelog updated, versions bumped ([§6.3](#63-versioning--release-policy)).
+8. **Release** — bundled into the next scheduled release; changelog updated, versions bumped ([§6.3](#63-versioning--release-policy)).
 9. **Communicate** — release notes to the Assembly; migration guidance for major/breaking changes.
 
 Every CR is public with a visible status; rejection or deferral carries a recorded rationale. For a substantive IG change, steps 6 (Decide) and 8 (Release) run through [§5.4](#54-ig-changes-hl7-ch-balloting) instead.
@@ -245,10 +249,10 @@ Triage assigns a provisional class from the [§5.1](#51-decision-classes) table;
 
 ### 6.3 Versioning & release policy
 
-- **Semantic versioning** (`MAJOR.MINOR.PATCH`) for the IG and each service; a breaking / substantive change increments MAJOR. STU (Trial Use) vs. Normative is a *status*, not a version; comment-cycle builds carry a `-ballot` suffix ([§5.4](#54-ig-changes-hl7-ch-balloting)).
+- **Semantic versioning** (`MAJOR.MINOR.PATCH`) for the IG and each service; a breaking / substantive change increments MAJOR. STU (Standard for Trial Use) vs. Normative is a *status*, not a version; comment-cycle builds carry a `-ballot` suffix ([§5.4](#54-ig-changes-hl7-ch-balloting)).
 - **Contract/implementation coupling:** each IG version declares the compatible ranges of the shared services and reference stack; a breaking IG change is released only alongside compatible service releases.
-- **Release trains:** services quarterly, IG releases on HL7 CH's calendar; if a slipped IG cycle blocks a coupled service release, the **SC decides** whether to hold it or ship against the last published IG version (ADR). Emergency releases are out-of-band.
-- **Deprecation policy:** breaking changes ship with a deprecation window (default ≥ 1 release train; target ≥ 6 months for elements participants integrate against), a migration guide, and where feasible a coexistence period.
+- **Release cadence:** services release quarterly, the IG on HL7 CH's calendar; if a slipped IG cycle blocks a coupled service release, the **SC decides** whether to hold it or ship against the last published IG version (DR). Emergency releases are out-of-band.
+- **Deprecation policy:** breaking changes ship with a deprecation window (default ≥ 1 release cycle; target ≥ 6 months for elements participants integrate against), a migration guide, and where feasible a coexistence period.
 - **Versioned conformance:** the conformance/certification suite is tagged to the IG version a participant is certified against ([§8](#8-participant-onboarding--offboarding)).
 
 ### 6.4 Emergency & security changes
@@ -258,7 +262,7 @@ For security vulnerabilities or service-affecting incidents the Technical Office
 1. Triage severity; if it endangers data, trust or availability, invoke the fast-track.
 2. Apply the fix (hotfix release / service mitigation), Governance & Data-Protection WG lead informed.
 3. Notify affected participants promptly; handle any statutory data-protection breach notification per [§10](#10-security-privacy--compliance-governance).
-4. SC **ratifies** at the next or an extraordinary session; a post-incident review and ADR are produced.
+4. SC **ratifies** at the next or an extraordinary session; a post-incident review and DR are produced.
 
 ---
 
@@ -268,7 +272,7 @@ Prioritization is explicit and repeatable so the roadmap reflects value, not vol
 
 **Scoring (WSJF-style):** each candidate is scored on clinical / participant value, interoperability / standardization impact, compliance / risk reduction, and national-alignment fit, divided by effort / cost. Higher = sooner. The Use-Case & IG WG owns clinical value and interoperability estimates; the Implementation & Artifacts WG owns effort estimates; the Governance & Data-Protection WG owns risk scoring. The concrete scale and weights are in the [Rationale](governance-rationale.md#6-prioritization--the-scoring-model).
 
-**Roadmap process:** WGs maintain prioritized backlogs (`BACKLOG.md`) and review them monthly → the Technical Office consolidates a draft annual roadmap with release-train dates → the Participant Assembly reviews and comments → the SC **approves** the roadmap and any in-year re-prioritization that shifts a release train.
+**Roadmap process:** WGs maintain prioritized backlogs (`BACKLOG.md`) and review them monthly → the Technical Office consolidates a draft annual roadmap with release dates → the Participant Assembly reviews and comments → the SC **approves** the roadmap and any in-year re-prioritization that shifts a release.
 
 **Tie-breakers:** the guiding principles ([§2](#2-guiding-principles)) — standardization and interoperability win over local optimization.
 
@@ -282,7 +286,7 @@ Membership is more than technical access — it is a commitment to the shared st
 
 Formalized in the **participation agreement** signed at onboarding ([§8.2](#82-onboarding--offboarding-pipeline), stage 2). By becoming a member, a participant commits to:
 
-- **Governance participation.** Delegate members to the relevant Working Groups, take part in the Participant Assembly, and serve on the Steering Committee where elected.
+- **Governance participation.** Take part in the Participant Assembly — the baseline expectation of every member — and, **in proportion to the roles and use cases the member takes on**, delegate members to the relevant Working Groups and serve on the Steering Committee where elected. A participant that only consumes the standard meets this through the Assembly; active shaping of the standard (WG delegation) is expected of those driving or relying heavily on specific use cases, not of every member.
 - **HL7 CH membership.** Hold **HL7 CH membership** — directly or through a parent/partner member organization — for the duration of participation; this carries voting rights in the IG's HL7 CH balloting ([§5.4](#54-ig-changes-hl7-ch-balloting)).
 - **Conformant implementation & operation.** Implement **and operate** IG-conformant APIs for the participant's selected roles (Placer and/or Fulfiller) and use cases: pass conformance testing, run the APIs to agreed service levels, and keep them certified against a supported IG version.
 - **Open-source contribution.** Contribute fixes, improvements and generally-useful extensions back to the shared artifacts under the project's contributor terms ([§12](#12-intellectual-property-licensing--openness)); no private forks.
@@ -290,7 +294,7 @@ Formalized in the **participation agreement** signed at onboarding ([§8.2](#82-
 - **Data protection & security.** Act as **controller** of one's own patient data; maintain the required DSFA/DPIA and consent handling ([§10](#10-security-privacy--compliance-governance)), meet the security baseline and reference architecture, patch promptly, and honour breach-reporting duties.
 - **Operational reliability & directory accuracy.** Meet agreed availability/SLA obligations, keep mCSD registry records and endpoints current, and practise credential/key hygiene.
 - **Conformance upkeep.** Adopt breaking changes within the published deprecation window ([§6.3](#63-versioning--release-policy)), re-certify on each new normative IG version, and join interoperability/regression testing when asked.
-- **Good-faith collaboration.** Respect recorded decisions (ADRs) and the change process, share operational feedback, and avoid unilateral non-standard behaviour.
+- **Good-faith collaboration.** Respect recorded decisions (DRs) and the change process, share operational feedback, and avoid unilateral non-standard behaviour.
 - **Named contacts & orderly exit.** Designate a technical and a governance contact; give advance notice before leaving and meet remaining data-protection obligations on exit.
 
 Commitments **scale with involvement**: the role/use-case selection a member declares at onboarding sets the scope of its obligations.
@@ -320,7 +324,7 @@ UMZH Connect **runs** the shared services; participants depend on them, so they 
 
 **Operated:** the **mCSD registry** (`umzhconnect-registry`) and the **authorization server** (`umzhconnect-auth`). The **sandbox** and **party stack** are reference artifacts (best-effort availability).
 
-**Service-management commitments** (targets finalized per funding — see [Rationale §10](governance-rationale.md#10-open-items)):
+**Service-management commitments** (concrete targets finalized per funding **and operational capacity** — see [Rationale §10](governance-rationale.md#10-open-items)). During the pilot the services run to **initial best-effort targets**; binding SLAs are committed only once the operating team and funding support them:
 
 - **Availability targets (SLA/SLO)** per shared service, with published maintenance windows.
 - **Incident management** — severity classes, response/restoration targets, a single status/communication channel, post-incident reviews.
@@ -344,7 +348,7 @@ Security and data protection are **cross-cutting gates**, owned by the Governanc
 - **Mandatory security review** for any change touching the trust/security model, the auth server, the registry's exposure, or a participant's production deployment. The WG holds the compliance veto ([§5.2](#52-process-quorum--voting)).
 - **Threat & risk management:** maintain a living threat model and risk register; feed high-severity items into prioritization ([§7](#7-prioritization--roadmap)).
 - **Incident & breach handling:** security incidents use the emergency-change fast-track ([§6.4](#64-emergency--security-changes)); personal-data breaches additionally follow statutory notification duties, coordinated with the DPO function.
-- **Auditability:** ADRs, registry changes, credential issuance and conformance results are traceable — the evidence base for operational trust and eventual handover.
+- **Auditability:** decision records, registry changes, credential issuance and conformance results are traceable — the evidence base for operational trust and eventual handover.
 
 ---
 
