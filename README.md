@@ -112,10 +112,15 @@ We welcome participants and contributors.
 - **Become a participant** — healthcare providers (hospitals today; practices and
   labs later) can join through a governed onboarding pipeline: apply → conformance
   testing → security & data-protection review → registry entry and credentials →
-  go-live. Membership carries commitments — governance participation, HL7 CH
-  membership, operating IG-conformant APIs for your chosen roles and use cases,
-  open-source contribution, and a (to-be-defined) financial contribution. See
-  [Membership Commitments](governance-blueprint.md#81-membership-commitments) and
+  go-live. You choose a **membership tier**: a **Connected Participant** is
+  technically onboarded only (registry entry plus an auth-server identity so you
+  can exchange data) and takes on the conformance, operational and data-protection
+  baseline; a **Full Member** additionally helps govern the standard (Participant
+  Assembly, Working Groups, Steering Committee, voting) and accepts the governance
+  commitments — governance participation, HL7 CH membership and open-source
+  contribution. A (to-be-defined) financial contribution may apply per tier. See
+  [Membership tiers](governance-blueprint.md#81-membership-tiers),
+  [Membership commitments](governance-blueprint.md#82-membership-commitments) and
   [Participant Onboarding](governance-blueprint.md#8-participant-onboarding--offboarding).
 - **Contribute to the standard** — raise a change request or join a Working Group.
   Contributions to the IG follow its
@@ -123,7 +128,7 @@ We welcome participants and contributors.
   the IG is balloted through HL7 CH, so substantive changes run through HL7 CH
   balloting.
 - **Join the conversation** — the Participant Assembly and Working Groups are open
-  to delegates from any participating organisation.
+  to delegates from any **Full Member** organisation.
 
 ## Documentation
 
