@@ -106,10 +106,10 @@ flowchart TB
             WG3["Governance & Data-Protection WG"]
         end
 
-        PA["Participant Assembly<br/>(all onboarded parties)"]
+        PA["Participant Assembly<br/>(Full Members)"]
     end
 
-    PARTIES["Participants<br/>(hospitals, later practices, labs)"]
+    PARTIES["Participants<br/>(Full Members and Connected Participants)"]
     NAT["Handover targets<br/>(IG → HL7 CH; services → national operator)"]
 
     FUND -->|mandate & budget| SC
@@ -118,15 +118,15 @@ flowchart TB
     TO -->|coordinates| WGS
     WGS -->|recommendations, CRs| SC
     PA -->|change requests, feedback| WGS
-    PARTIES -->|delegates| PA
-    PARTIES -->|delegates| WGS
+    PARTIES -->|Full Members delegate| PA
+    PARTIES -->|Full Members delegate| WGS
     SC -.->|mid-term handover| NAT
 ```
 
 Four layers: a **Steering Committee** (strategic authority), a **Technical
 Office** (execution and operations), topic-based **Working Groups** (where the
 work and most recommendations happen), and a **Participant Assembly** (the
-community of onboarded parties). Funding sits outside the governance bodies and
+community of Full Members). Funding sits outside the governance bodies and
 provides mandate and budget. The diagram shows the full (post-pilot)
 configuration.
 
@@ -174,13 +174,18 @@ have a single named owner.
 
 ### Participant Assembly
 
-The forum of **all onboarded participants**. Each participant nominates delegates.
-The Assembly raises and endorses change requests and roadmap items; elects
-participant representatives to the Steering Committee; reviews the roadmap and
-release notes; and is consulted, with a defined comment period, on breaking
-changes and onboarding-rule changes. It is advisory — it has no direct vote or
-veto in the core process; its influence runs through the representatives it
-elects and the comment periods it is guaranteed. Cadence: semi-annual plenary
+The forum of the **Full Members** — the governing membership tier (core
+blueprint §8.1). Each Full Member nominates delegates. **Connected Participants**
+— the technical-only tier that is merely onboarded to the registry and auth
+server — are **not represented** in the Assembly; they are kept informed of
+releases and breaking changes and receive the full deprecation window, but their
+influence runs through change requests on the open intake channel, not through a
+seat or a vote. The Assembly raises and endorses change requests and roadmap
+items; elects participant representatives to the Steering Committee; reviews the
+roadmap and release notes; and is consulted, with a defined comment period, on
+breaking changes and onboarding-rule changes. It is advisory — it has no direct
+vote or veto in the core process; its influence runs through the representatives
+it elects and the comment periods it is guaranteed. Cadence: semi-annual plenary
 plus an always-open intake channel (issue tracker / mailing list).
 
 ---
@@ -290,7 +295,7 @@ representatives. This section describes when and how the structure expands.
 
 | Growth trigger | Change |
 |---|---|
-| **≥ 4 onboarded participants** | Stand up the Participant Assembly; hold the first election of participant representatives to the Steering Committee. |
+| **≥ 4 Full Members** | Stand up the Participant Assembly; hold the first election of participant representatives to the Steering Committee. (Connected Participants do not count toward this trigger — core blueprint §8.1.) |
 | **A Working Group's backlog cannot be worked within its meeting cadence for two consecutive quarters** | Split that merged WG into its constituent standing WGs (e.g. the combined Implementation, Governance & Data-Protection WG → Implementation & Artifacts WG + Governance & Data-Protection WG). |
 | **The IG stabilizes and HL7 CH is ready to adopt it** | Move the IG from UMZH Connect-maintained-but-HL7-CH-balloted to an **HL7 CH IG**: HL7 CH becomes publisher/owner and a dedicated HL7 CH working group (Arbeitsgruppe) is set up for it under the Technical Committee (core blueprint §5.4). |
 | **A second participant class is admitted** (practices or labs) | Charter a dedicated onboarding task force for that class; review eligibility and conformance rules. |
@@ -360,7 +365,7 @@ Each should become a change request against this blueprint.
 | 3 | **Conflict-of-interest / recusal policy** for Steering Committee votes (e.g. a participant representative on a vote about their own organization's offboarding-for-cause or fees). | Steering Committee | Before the SC takes its first adverse or fee decision |
 | 4 | **Dispute resolution & appeal** — governing law and a dispute-resolution mechanism for the participation agreement; an appeal path for a participant contesting offboarding-for-cause; handling of participant-vs-participant disputes. | Steering Committee + legal | With item 1 |
 | 5 | **Bootstrap / v1.0 approval** — who seats the first Steering Committee and appoints the initial WG chairs, and who approves this blueprint at v1.0 given the SC does not yet exist. | UMZH (as mandate holder) | Before v1.0 |
-| 6 | **Financial model** — member contribution (fee and/or in-kind), amounts, any tiering; the split between "standard" and "service" budgets; multi-year sustainability plan. (Core blueprint §8.1, §11.) | Steering Committee | As funding broadens beyond UMZH |
+| 6 | **Financial model** — member contribution (fee and/or in-kind), amounts, any tiering; the split between "standard" and "service" budgets; multi-year sustainability plan; any per-tier differentiation (Full Member vs Connected Participant). (Core blueprint §8.1–8.2, §11.) | Steering Committee | As funding broadens beyond UMZH |
 | 7 | **Service levels** — concrete availability targets, incident severity classes and response/restoration targets, maintenance-window policy for the registry and auth server. (Core blueprint §9.) | Implementation & Artifacts WG | Before any participant runs production clinical workflow against the services |
 | 8 | **Steering Committee voting-seat roster** — the exact number and allocation of voting seats, so quorum and the two-thirds threshold are unambiguous. (Core blueprint §5.2.) | Steering Committee | At first constitution of the SC |
 | 9 | **Data-protection role of the shared services** — the definitive controller/processor analysis for the registry and auth-server data, recorded in the BRA and reflected in the participation agreement. (Core blueprint §10.) | Governance & Data-Protection WG + DPO | Before the first external participation agreement is signed |

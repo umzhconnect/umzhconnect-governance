@@ -48,6 +48,8 @@
 | **mCSD** | *Mobile Care Services Discovery* — the IHE profile behind the registry of Organizations/Endpoints/HealthcareServices. |
 | **Shared services** | The centrally operated registry and authorization server. |
 | **Party / Participant** | An onboarded healthcare provider (hospital; later practice, lab) acting as Placer and/or Fulfiller. |
+| **Full Member** | A participant in the governing membership tier ([§8.1](#81-membership-tiers)). |
+| **Connected Participant** | A participant in the technical-only membership tier ([§8.1](#81-membership-tiers)). |
 | **Placer / Fulfiller** | The ordering party and the servicing party in a clinical order workflow. |
 | **CR** | Change Request. |
 | **DR / ADR** | **Decision Record (DR)** — the durable written record of any non-editorial decision (context, options, decision, consequences, responsible body). An **Architecture Decision Record (ADR)** is the architecture-specific form of a DR. |
@@ -127,7 +129,7 @@ A contract change that affects the services triggers a coordinated release acros
 | **Steering Committee** (SC) | Strategic authority; escalation point of last resort; accountable for the handover. | Annual roadmap and release dates; major/breaking changes to the services and reference artifacts (IG content goes through [§5.4](#54-ig-changes-hl7-ch-balloting)); changes to the security or trust model; onboarding of new *classes* of participant and eligibility/conformance rules; budget and funding model; handover plan; chartering/merging/dissolving WGs. | Quarterly + extraordinary |
 | **Technical Office** (Core Team) | The standing, (partly) funded team that does and coordinates day-to-day work: maintains artifacts, **operates the shared services**, runs releases, staffs onboarding. | Editorial changes; CR triage and classification; release execution; operational decisions within agreed SLAs. | Weekly sync |
 | **Working Groups** (WGs) | Where analysis, design and most recommendations happen. Each has a chair, a charter and an open backlog. Membership is open to delegates from any participant plus co-opted experts. | Minor/non-breaking changes (lazy consensus); recommendations on major/breaking changes; backlog prioritization for their topic. | Bi-weekly to monthly |
-| **Participant Assembly** | The forum of all onboarded participants — the community voice. Each participant nominates delegates. | Elects participant representatives to the SC; is consulted, with a defined comment period, on breaking changes (for IG content, via the HL7 CH comment period — [§5.4](#54-ig-changes-hl7-ch-balloting)) and onboarding-rule changes. | Semi-annual + always-open intake |
+| **Participant Assembly** | The forum of all **Full Members** — the governing community's voice. Each Full Member nominates delegates; Connected Participants ([§8.1](#81-membership-tiers)) are not represented here but are kept informed. | Elects participant representatives to the SC; is consulted, with a defined comment period, on breaking changes (for IG content, via the HL7 CH comment period — [§5.4](#54-ig-changes-hl7-ch-balloting)) and onboarding-rule changes. | Semi-annual + always-open intake |
 
 Funding sits **outside** the governance bodies and provides mandate and budget. The SC's composition is **set normatively here**: the chair, sponsor representative(s), the Technical Office lead, elected participant representatives, the Governance & Data-Protection WG chair, and a non-voting national-alignment liaison once identified. The SC fixes and publishes its exact voting-seat roster; the [Rationale](governance-rationale.md#3-organizational-structure--diagram--notes) explains the reasoning behind this composition. This is a **material change from the earlier composition** and any safeguard for founding members' seats is an open decision for the SC — see the note below the RACI table ([§4.3](#43-raci)).
 
@@ -170,7 +172,7 @@ While the network is small (regional pilot, UMZH-funded, first university hospit
 
 - **Two working groups**, not three: the **Use-Case & IG WG**, and a combined **Implementation, Governance & Data-Protection WG** (merging Implementation & Artifacts + Governance & Data-Protection). The data-protection/compliance veto ([§5.2](#52-process-quorum--voting)) still applies within the combined group. The Use-Case & IG WG carries the HL7 CH mandate, including the IG's HL7 CH ballot ([§5.4](#54-ig-changes-hl7-ch-balloting)).
 - **Steering Committee and Technical Office** may meet jointly, provided decisions are minuted under the correct body and the SC voting rules are respected for major/breaking/strategic items.
-- **Participant Assembly** convenes once enough participants exist to elect representatives (target: ≥ 4 onboarded participants); until then, participant feedback is gathered directly by the Technical Office and consultation on breaking changes is bilateral.
+- **Participant Assembly** convenes once enough Full Members exist to elect representatives (target: ≥ 4 Full Members); until then, participant feedback is gathered directly by the Technical Office and consultation on breaking changes is bilateral.
 
 The SC dissolves these arrangements — splitting WGs and standing up the Assembly — when workload or participant count makes the full structure necessary. Triggers and the growth path are in the [Rationale](governance-rationale.md#8-scaling-the-governance).
 
@@ -280,31 +282,46 @@ Prioritization is explicit and repeatable so the roadmap reflects value, not vol
 
 ## 8. Participant Onboarding & Offboarding
 
-Membership is more than technical access — it is a commitment to the shared standard and its upkeep.
+Membership spans a range — from **pure technical connectivity** to **full co-governance of the standard**. UMZH Connect therefore recognizes **two membership tiers**, chosen by the participant at onboarding and recorded in the participation agreement.
 
-### 8.1 Membership commitments
+### 8.1 Membership tiers
 
-Formalized in the **participation agreement** signed at onboarding ([§8.2](#82-onboarding--offboarding-pipeline), stage 2). By becoming a member, a participant commits to:
+| Tier | What it is | Rights in governance |
+|---|---|---|
+| **Full Member** | A participant that helps **develop, decide and steer** the standard — the governing community. | Sits in the **Participant Assembly**; may delegate to **Working Groups** and stand for **election to the Steering Committee**; carries voting rights, including the IG's HL7 CH ballot ([§5.4](#54-ig-changes-hl7-ch-balloting)). |
+| **Connected Participant** | A participant that is **only technically onboarded**: present in the **mCSD registry**, holding an **identity on the authorization server**, and therefore able to exchange data with the rest of the ecosystem — a pure consumer/provider of the standard, not a shaper of it. | **None.** Not a member of the Participant Assembly, does not delegate to Working Groups, does not vote, holds no seat. Is **Informed** of releases and breaking changes and receives the full deprecation window ([§6.3](#63-versioning--release-policy)). |
 
-- **Governance participation.** Take part in the Participant Assembly — the baseline expectation of every member — and, **in proportion to the roles and use cases the member takes on**, delegate members to the relevant Working Groups and serve on the Steering Committee where elected. A participant that only consumes the standard meets this through the Assembly; active shaping of the standard (WG delegation) is expected of those driving or relying heavily on specific use cases, not of every member.
-- **HL7 CH membership.** Hold **HL7 CH membership** — directly or through a parent/partner member organization — for the duration of participation; this carries voting rights in the IG's HL7 CH balloting ([§5.4](#54-ig-changes-hl7-ch-balloting)).
+Which commitments each tier accepts is set out in [§8.2](#82-membership-commitments). The two tiers are an axis **distinct** from a participant's *class/category* (hospital, practice, laboratory) used in [§4.1](#41-the-bodies)/[§5.1](#51-decision-classes): admitting a new **category** is an SC decision, whereas choosing or changing **tier** is operational. Both tiers run the **same technical onboarding pipeline** ([§8.3](#83-onboarding--offboarding-pipeline)) and must be and stay conformant; they differ only in the governance rights granted and the commitments accepted. A Connected Participant may **upgrade to Full Member** — and a Full Member may step down to Connected — at any time by amending its participation agreement.
+
+### 8.2 Membership commitments
+
+Formalized in the **participation agreement** signed at onboarding ([§8.3](#83-onboarding--offboarding-pipeline), stage 2). The **baseline** commitments bind **every onboarded participant** (both tiers); the **governance** commitments bind **Full Members** only.
+
+**Baseline — every participant (Full Member *and* Connected Participant):**
+
 - **Conformant implementation & operation.** Implement **and operate** IG-conformant APIs for the participant's selected roles (Placer and/or Fulfiller) and use cases: pass conformance testing, run the APIs to agreed service levels, and keep them certified against a supported IG version.
-- **Open-source contribution.** Contribute fixes, improvements and generally-useful extensions back to the shared artifacts under the project's contributor terms ([§12](#12-intellectual-property-licensing--openness)); no private forks.
-- **Financial commitment.** *To be defined* — a member contribution (fee and/or in-kind) is anticipated as funding broadens; the model is set by the SC ([§11](#11-funding--sustainability)) and applied transparently and proportionately.
 - **Data protection & security.** Act as **controller** of one's own patient data; maintain the required DSFA/DPIA and consent handling ([§10](#10-security-privacy--compliance-governance)), meet the security baseline and reference architecture, patch promptly, and honour breach-reporting duties.
 - **Operational reliability & directory accuracy.** Meet agreed availability/SLA obligations, keep mCSD registry records and endpoints current, and practise credential/key hygiene.
 - **Conformance upkeep.** Adopt breaking changes within the published deprecation window ([§6.3](#63-versioning--release-policy)), re-certify on each new normative IG version, and join interoperability/regression testing when asked.
 - **Good-faith collaboration.** Respect recorded decisions (DRs) and the change process, share operational feedback, and avoid unilateral non-standard behaviour.
-- **Named contacts & orderly exit.** Designate a technical and a governance contact; give advance notice before leaving and meet remaining data-protection obligations on exit.
+- **Named contacts & orderly exit.** Designate a technical and (for Full Members) a governance contact; give advance notice before leaving and meet remaining data-protection obligations on exit.
 
-Commitments **scale with involvement**: the role/use-case selection a member declares at onboarding sets the scope of its obligations.
+**Governance — Full Members only:**
 
-### 8.2 Onboarding & offboarding pipeline
+- **Governance participation.** Take part in the Participant Assembly and, **in proportion to the roles and use cases the member takes on**, delegate members to the relevant Working Groups and serve on the Steering Committee where elected. Active shaping of the standard (WG delegation) is expected of those driving or relying heavily on specific use cases, not of every Full Member.
+- **HL7 CH membership.** Hold **HL7 CH membership** — directly or through a parent/partner member organization — for the duration of membership; this carries voting rights in the IG's HL7 CH balloting ([§5.4](#54-ig-changes-hl7-ch-balloting)).
+- **Open-source contribution.** Contribute fixes, improvements and generally-useful extensions back to the shared artifacts under the project's contributor terms ([§12](#12-intellectual-property-licensing--openness)); no private forks.
 
-A governed, staged pipeline owned by the Governance & Data-Protection WG and executed by the Technical Office. Admitting a *new class* of participant is an SC decision; admitting an *individual* participant of an approved class is operational.
+**Financial commitment** applies across both tiers at levels set by the SC ([§11](#11-funding--sustainability)) — *to be defined*; the model may distinguish the tiers and is applied transparently and proportionately.
 
-1. **Apply** — organization declares intent, contacts, target use cases and role(s).
-2. **Eligibility & agreement** — meets participation criteria (including HL7 CH membership, [§8.1](#81-membership-commitments)); signs the participation agreement (obligations, data-protection roles, SLAs, IP/licensing acceptance, security baseline).
+Commitments **scale with involvement**: the **tier** a participant chooses, together with the role/use-case selection it declares at onboarding, sets the scope of its obligations.
+
+### 8.3 Onboarding & offboarding pipeline
+
+A governed, staged pipeline owned by the Governance & Data-Protection WG and executed by the Technical Office. Admitting a *new class/category* of participant is an SC decision; admitting an *individual* participant of an approved category — at either tier — is operational.
+
+1. **Apply** — organization declares intent, contacts, target use cases and role(s), **and the membership tier sought** ([§8.1](#81-membership-tiers)).
+2. **Eligibility & agreement** — meets participation criteria (Full Members also hold HL7 CH membership, [§8.2](#82-membership-commitments)); signs the participation agreement, scoped to the chosen tier (obligations, data-protection roles, SLAs, IP/licensing acceptance, security baseline).
 3. **Sandbox integration** — integrate against `umzhconnect-sandbox` / `umzhconnect-cow`; no production data.
 4. **Conformance testing** — pass the versioned conformance suite for the target IG version; participation in the HL7 CH FHIR connectathon / eHealth Suisse Projectathon counts toward this where scheduled.
 5. **Security & data-protection review** — deployment reviewed against the reference architecture and the DSFA/consent blueprints; risk sign-off by the Governance & Data-Protection WG.
@@ -360,7 +377,7 @@ Security and data protection are **cross-cutting gates**, owned by the Governanc
 
 **Sustainability principles:**
 
-- **Separate "standard" from "service" costs.** The IG is a public good; running the services has ongoing operational cost. Funding covers both, budgeted distinctly so the standard survives even if service operation is later transferred. The initiative's own HL7 CH membership and process costs sit under the "standard" line (participants' own HL7 CH membership is separate — [§8.1](#81-membership-commitments)).
+- **Separate "standard" from "service" costs.** The IG is a public good; running the services has ongoing operational cost. Funding covers both, budgeted distinctly so the standard survives even if service operation is later transferred. The initiative's own HL7 CH membership and process costs sit under the "standard" line (Full Members' own HL7 CH membership is separate — [§8.2](#82-membership-commitments)).
 - **No lock-in through funding.** A single funder does not gain disproportionate control; strategic authority stays with the SC under its voting rules.
 - **Transparent budget.** The SC approves and publishes an annual budget and a multi-year sustainability plan, including the runway to a viable handover.
 
