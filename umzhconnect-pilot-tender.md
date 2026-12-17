@@ -200,7 +200,6 @@ The GP is the controller of the patient data and the technology provider acts as
 - The Technical Office may review milestone evidence and, for cause, effort records.
 - Funding is **reclaimed** in full or in part if:
   - statements in the application were false;
-  - the pilot is abandoned after payment;
   - funded results are used to bypass the standard;
   - the same work is funded twice.
 - Funded pilots may be named publicly. The pilot reports and lessons learned are published, after removing confidential business information.
@@ -209,7 +208,7 @@ The GP is the controller of the patient data and the technology provider acts as
 
 ## 10. Obligations of funded pilots
 
-- Complete the onboarding pipeline and productive run conformant to a supported IG version
+- Complete the onboarding pipeline and operate the implementation in production, conformant to a supported IG version.
 - Delegate a contact to the Use-Case & IG WG for the pilot period. Raise IG issues through the change-request process.
 - Report pilot metrics monthly, without personal data:
   - number of referrals and completed loops;
