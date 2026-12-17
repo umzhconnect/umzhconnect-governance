@@ -1,7 +1,7 @@
 # UMZH Connect Pilot Tender: Digital Referrals from General Practice
 
 **Scope:** Call for technology providers to implement and pilot digital referrals according to the UMZH Connect Implementation Guide, with part-funding by UMZH Connect.
-**Status:** Draft / v0.3 — for Steering Committee review
+**Status:** v1.0
 **Date:** 2026-12-17
 **Issuer:** UMZH Connect Steering Committee · **Procedure owner:** Technical Office
 
@@ -120,7 +120,7 @@ An application is approved only if it meets **all** of the following mandatory r
 | R4 | **Usage of the shared services**: mCSD registry for discovery and the authorization server for access | Technical concept; acceptance of the onboarding pipeline |
 | R5 | **Opt-in for Phase II funding**: a declaration whether the applicant applies for Phase II; the opt-in can be made at application or later, at the latest 3 months before the Phase I deadline | Signed declaration; plan for Phase II if opted in at application (a later opt-in submits the plan with the opt-in, see [§5](#5-funding)) |
 
-We further recommend these additional mandatory requirements, to be confirmed by the Steering Committee:
+Applicants must further address the following:
 
 | # | Requirement | Rationale |
 |---|---|---|
@@ -150,7 +150,7 @@ Applications that meet all requirements are scored from 0 to 5 per criterion. If
 
 | Step | What happens | Responsible | Indicative timing |
 |---|---|---|---|
-| 1. **Publication** | Call, criteria, templates and timeline are published on the UMZH Connect website and announced to PIS vendors, GP networks and associations | Technical Office | 31.12.2026 |
+| 1. **Publication** | Call, criteria and timeline are published on the UMZH Connect website and announced to PIS vendors, GP networks and associations | Technical Office | 31.12.2026 |
 | 2. **Information session and Q&A** | One online information session; written questions are collected, and all answers are published anonymously to all interested parties | Technical Office | 31.1.2027 |
 | 3. **Submission** | Applications are submitted electronically by the deadline; late submissions are not accepted | Applicants | 28.2.2027 |
 | 4. **Formal check** | Completeness and mandatory requirements (R1–R8) checked; one short deadline to fix purely formal gaps | Technical Office | 1.3.–5.3.2027 |
@@ -182,7 +182,7 @@ The call follows the principles of **transparency, equal treatment and non-discr
 
 ### 9.2 Data protection
 
-The GP is the controller of the patient data and the technology provider acts as its processor under a processing agreement, bound by the Federal Act on Data Protection (nDSG) and medical professional secrecy (Art. 321 StGB), and before go-live both complete a data-protection impact assessment using the UMZH Connect DSFA blueprint in [`datenschutz/`](datenschutz/).
+The GP is the controller of the patient data; the technology provider acts as its processor under a processing agreement and is bound by the Federal Act on Data Protection (nDSG) and, as an auxiliary person, by medical professional secrecy (Art. 321 StGB). Before go-live, the GP completes a data-protection impact assessment with the provider's support, optionally using the UMZH Connect DSFA blueprint in [`datenschutz/`](datenschutz/).
 
 ### 9.3 Information security
 
@@ -200,7 +200,6 @@ The GP is the controller of the patient data and the technology provider acts as
 - The Technical Office may review milestone evidence and, for cause, effort records.
 - Funding is **reclaimed** in full or in part if:
   - statements in the application were false;
-  - the pilot is abandoned after payment;
   - funded results are used to bypass the standard;
   - the same work is funded twice.
 - Funded pilots may be named publicly. The pilot reports and lessons learned are published, after removing confidential business information.
@@ -209,7 +208,7 @@ The GP is the controller of the patient data and the technology provider acts as
 
 ## 10. Obligations of funded pilots
 
-- Complete the onboarding pipeline and productive run conformant to a supported IG version
+- Complete the onboarding pipeline and operate the implementation in production, conformant to a supported IG version.
 - Delegate a contact to the Use-Case & IG WG for the pilot period. Raise IG issues through the change-request process.
 - Report pilot metrics monthly, without personal data:
   - number of referrals and completed loops;
@@ -228,12 +227,12 @@ The GP is the controller of the patient data and the technology provider acts as
    - letter(s) of intent by the receiving member(s) (R3).
 3. **Technical concept:** architecture, mapping to the IG for Phase I and, if opted in, Phase II, use of the shared services, test approach.
 4. **Plan:** milestones M1–M5 with dates, dependencies and risks.
-5. **Budget and cost model:** total effort and co-financing on the budget template ([§5](#5-funding)), and the intended future licensing/cost model (R8).
-6. **Data protection and security:** data-protection concept, hosting, processing agreement template, security measures.
+5. **Budget and cost model:** total effort and co-financing ([§5](#5-funding)), and the intended future licensing/cost model (R8).
+6. **Data protection and security:** data-protection concept, hosting, draft processing agreement, security measures.
 7. **Declarations:**
    - opt-in for Phase II, or that the applicant will decide later (R5);
    - acceptance of the funding conditions ([§9.5](#95-funding-conditions)) and of the obligations of funded pilots, including the onboarding pipeline ([§10](#10-obligations-of-funded-pilots));
    - no double funding of the same work ([§9.5](#95-funding-conditions)).
 
-> **Form of the application — keep it lean.** We expect a **compact slide deck** that covers the topics above (applicant profile, partners, technical concept and IG mapping, plan and milestones, budget and co-financing, data protection and security, and the future licensing/cost model), rather than a long prose document. The letters of intent, the budget and the declarations are attached separately on the provided templates. Clarity and conciseness count, not length.
+> **Form of the application — keep it lean.** We expect a **compact slide deck** that covers the topics above (applicant profile, partners, technical concept and IG mapping, plan and milestones, budget and co-financing, data protection and security, and the future licensing/cost model), rather than a long prose document. The letters of intent, the budget and the declarations are attached separately. Clarity and conciseness count, not length.
 
