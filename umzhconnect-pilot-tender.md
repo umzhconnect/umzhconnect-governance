@@ -182,7 +182,7 @@ The call follows the principles of **transparency, equal treatment and non-discr
 
 ### 9.2 Data protection
 
-The GP is the controller of the patient data and the technology provider acts as its processor under a processing agreement, bound by the Federal Act on Data Protection (nDSG) and medical professional secrecy (Art. 321 StGB), and before go-live both complete a data-protection impact assessment using the UMZH Connect DSFA blueprint in [`datenschutz/`](datenschutz/).
+The GP is the controller of the patient data; the technology provider acts as its processor under a processing agreement and is bound by the Federal Act on Data Protection (nDSG) and, as an auxiliary person, by medical professional secrecy (Art. 321 StGB). Before go-live, the GP completes a data-protection impact assessment with the provider's support, optionally using the UMZH Connect DSFA blueprint in [`datenschutz/`](datenschutz/).
 
 ### 9.3 Information security
 
