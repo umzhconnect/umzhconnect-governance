@@ -1,7 +1,7 @@
 # UMZH Connect Pilot Tender: Digital Referrals from General Practice
 
 **Scope:** Call for technology providers to implement and pilot digital referrals according to the UMZH Connect Implementation Guide, with part-funding by UMZH Connect.
-**Status:** Draft / v0.3 — for Steering Committee review
+**Status:** v1.0
 **Date:** 2026-12-17
 **Issuer:** UMZH Connect Steering Committee · **Procedure owner:** Technical Office
 
@@ -120,7 +120,7 @@ An application is approved only if it meets **all** of the following mandatory r
 | R4 | **Usage of the shared services**: mCSD registry for discovery and the authorization server for access | Technical concept; acceptance of the onboarding pipeline |
 | R5 | **Opt-in for Phase II funding**: a declaration whether the applicant applies for Phase II; the opt-in can be made at application or later, at the latest 3 months before the Phase I deadline | Signed declaration; plan for Phase II if opted in at application (a later opt-in submits the plan with the opt-in, see [§5](#5-funding)) |
 
-We further recommend these additional mandatory requirements, to be confirmed by the Steering Committee:
+Applicants must further address the following:
 
 | # | Requirement | Rationale |
 |---|---|---|
