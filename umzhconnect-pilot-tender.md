@@ -150,7 +150,7 @@ Applications that meet all requirements are scored from 0 to 5 per criterion. If
 
 | Step | What happens | Responsible | Indicative timing |
 |---|---|---|---|
-| 1. **Publication** | Call, criteria, templates and timeline are published on the UMZH Connect website and announced to PIS vendors, GP networks and associations | Technical Office | 31.12.2026 |
+| 1. **Publication** | Call, criteria and timeline are published on the UMZH Connect website and announced to PIS vendors, GP networks and associations | Technical Office | 31.12.2026 |
 | 2. **Information session and Q&A** | One online information session; written questions are collected, and all answers are published anonymously to all interested parties | Technical Office | 31.1.2027 |
 | 3. **Submission** | Applications are submitted electronically by the deadline; late submissions are not accepted | Applicants | 28.2.2027 |
 | 4. **Formal check** | Completeness and mandatory requirements (R1–R8) checked; one short deadline to fix purely formal gaps | Technical Office | 1.3.–5.3.2027 |
@@ -228,12 +228,12 @@ The GP is the controller of the patient data and the technology provider acts as
    - letter(s) of intent by the receiving member(s) (R3).
 3. **Technical concept:** architecture, mapping to the IG for Phase I and, if opted in, Phase II, use of the shared services, test approach.
 4. **Plan:** milestones M1–M5 with dates, dependencies and risks.
-5. **Budget and cost model:** total effort and co-financing on the budget template ([§5](#5-funding)), and the intended future licensing/cost model (R8).
-6. **Data protection and security:** data-protection concept, hosting, processing agreement template, security measures.
+5. **Budget and cost model:** total effort and co-financing ([§5](#5-funding)), and the intended future licensing/cost model (R8).
+6. **Data protection and security:** data-protection concept, hosting, draft processing agreement, security measures.
 7. **Declarations:**
    - opt-in for Phase II, or that the applicant will decide later (R5);
    - acceptance of the funding conditions ([§9.5](#95-funding-conditions)) and of the obligations of funded pilots, including the onboarding pipeline ([§10](#10-obligations-of-funded-pilots));
    - no double funding of the same work ([§9.5](#95-funding-conditions)).
 
-> **Form of the application — keep it lean.** We expect a **compact slide deck** that covers the topics above (applicant profile, partners, technical concept and IG mapping, plan and milestones, budget and co-financing, data protection and security, and the future licensing/cost model), rather than a long prose document. The letters of intent, the budget and the declarations are attached separately on the provided templates. Clarity and conciseness count, not length.
+> **Form of the application — keep it lean.** We expect a **compact slide deck** that covers the topics above (applicant profile, partners, technical concept and IG mapping, plan and milestones, budget and co-financing, data protection and security, and the future licensing/cost model), rather than a long prose document. The letters of intent, the budget and the declarations are attached separately. Clarity and conciseness count, not length.
 
