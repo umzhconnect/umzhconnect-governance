@@ -195,6 +195,7 @@ The GP is the controller of the patient data and the technology provider acts as
 
 ### 9.5 Funding conditions
 
+- The [General Terms and Conditions for ICT Services (AGB für IKT-Leistungen), edition March 2025, of Digitale Verwaltung Schweiz](https://www.digitale-verwaltung-schweiz.ch/application/files/6417/4198/0050/AGB-IKT-Leistungen-2025-DE.pdf) form part of the funding agreement and apply where this tender and the funding agreement do not provide otherwise. By way of exception, clauses 27.2 and 27.3 (rights to work results and custom software) do not apply: the applicant keeps the rights to its product ([§9.1](#91-funding-and-procurement-law), R7).
 - The funds may be used only for the described implementation and pilot.
 - The Technical Office may review milestone evidence and, for cause, effort records.
 - Funding is **reclaimed** in full or in part if:
